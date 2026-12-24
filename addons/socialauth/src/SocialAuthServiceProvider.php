@@ -17,6 +17,11 @@ class SocialAuthServiceProvider extends BaseAddonServiceProvider
 {
     protected string $uuid = 'socialauth';
 
+    protected function adminPermission(): string
+    {
+        return Permission::MANAGE_PERSONALIZATION;
+    }
+
     public function boot()
     {
         \Route::middleware('web')
