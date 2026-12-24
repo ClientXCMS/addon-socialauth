@@ -17,7 +17,7 @@ return [
     'redirect' => 'URL de redirection',
     'redirect_help' => 'URL de redirection : :url',
     'configurate' => 'Configurer',
-    'email_exists' => 'Un compte avec cet e-mail existe déjà. Veuillez vous connecter et associer votre compte.',
+    'email_missing' => 'Ce service n\'a transmis aucune adresse e-mail. Créez votre compte avec le formulaire, puis associez ce service depuis votre profil.',
     'error' => 'Une erreur s\'est produite. Veuillez réessayer.',
     'sync_with' => 'Synchroniser avec :provider',
     'unlink' => 'Dissocier de :provider',
@@ -26,7 +26,6 @@ return [
     'unlinked' => 'Votre compte a été dissocié avec succès.',
     'finish_signup' => 'Veuillez terminer votre inscription.',
     'finish_title' => 'Terminer l\'inscription',
-    'signup_success' => 'Votre inscription a été effectuée avec succès.',
     'count_linked' => 'Il y a :count compte(s) lié(s).',
     'finish_subtitle' => 'Veuillez saisir les informations manquantes pour terminer votre inscription.',
 ];

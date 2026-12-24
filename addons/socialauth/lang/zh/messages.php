@@ -17,7 +17,7 @@ return [
     'redirect' => '重定向 URL',
     'redirect_help' => '重定向网址：:url',
     'configurate' => '配置',
-    'email_exists' => '使用此电子邮件的帐户已存在。 请登录并关联您的帐户。',
+    'email_missing' => '该服务未提供电子邮件地址。请使用表单创建帐户，然后在个人资料中关联该服务。',
     'error' => '发生错误。 请再试一次。',
     'sync_with' => '与 :provider 同步',
     'unlink' => '与 :provider 解除关联',
@@ -26,7 +26,6 @@ return [
     'unlinked' => '您的帐户已成功取消关联。',
     'finish_signup' => '请完成您的注册。',
     'finish_title' => '完成注册',
-    'signup_success' => '您的注册已成功完成。',
     'count_linked' => '有 :count 关联帐户。',
     'finish_subtitle' => '请输入缺少的信息以完成您的注册。',
 ];

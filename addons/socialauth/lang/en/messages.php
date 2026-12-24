@@ -24,8 +24,7 @@ return [
   'unlinked' => 'Your account has been successfully unlinked.',
   'finish_signup' => 'Please complete your registration.',
   'finish_title' => 'Complete registration',
-  'signup_success' => 'Your registration has been successful.',
   'count_linked' => 'There are :count linked account(s).',
   'finish_subtitle' => 'Please enter the missing information to complete your registration.',
-  'email_exists' => 'An account with this email already exists. Please log in and link your account.',
+  'email_missing' => 'This service did not share an email address. Create your account with the form, then link this service from your profile.',
 ];

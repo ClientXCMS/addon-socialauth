@@ -17,7 +17,7 @@ return [
     'redirect' => 'Weiterleitungs-URL',
     'redirect_help' => 'Weiterleitungs-URL: :url',
     'configurate' => 'Konfigurieren',
-    'email_exists' => 'Ein Konto mit dieser E-Mail existiert bereits. Bitte melden Sie sich an und verknüpfen Sie Ihr Konto.',
+    'email_missing' => 'Dieser Dienst hat keine E-Mail-Adresse übermittelt. Erstellen Sie Ihr Konto über das Formular und verknüpfen Sie den Dienst anschließend in Ihrem Profil.',
     'error' => 'Es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.',
     'sync_with' => 'Mit :provider synchronisieren',
     'unlink' => 'Von :provider distanzieren',
@@ -26,7 +26,6 @@ return [
     'unlinked' => 'Die Verknüpfung Ihres Kontos wurde erfolgreich aufgehoben.',
     'finish_signup' => 'Bitte schließen Sie Ihre Registrierung ab.',
     'finish_title' => 'Registrierung abschließen',
-    'signup_success' => 'Ihre Registrierung wurde erfolgreich abgeschlossen.',
     'count_linked' => 'Es gibt :count verknüpfte Konten.',
     'finish_subtitle' => 'Bitte geben Sie die fehlenden Informationen ein, um Ihre Registrierung abzuschließen.',
 ];

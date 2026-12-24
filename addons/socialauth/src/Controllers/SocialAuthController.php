@@ -10,18 +10,18 @@
 namespace App\Addons\SocialAuth\Controllers;
 
 use App\Addons\SocialAuth\Models\ProviderEntity;
-use App\Addons\SocialAuth\Requests\FinishSignupRequest;
+use App\Addons\SocialAuth\Services\SocialAccountService;
 use App\Helpers\Countries;
 use App\Http\Controllers\Admin\AbstractCrudController;
 use App\Models\Account\Customer;
-use App\Models\Metadata;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 use Session;
 
 class SocialAuthController extends AbstractCrudController
 {
+    public function __construct(private readonly SocialAccountService $accounts) {}
+
     public function authorizeProvider($provider)
     {
         $provider = ProviderEntity::where('name', $provider)->where('enabled', true)->first();
@@ -72,102 +72,120 @@ class SocialAuthController extends AbstractCrudController
         if (! $provider) {
             abort(404);
         }
-        if (empty(Session::get('oauth2state')) || empty($request->state) || Session::get('oauth2state') !== $request->state) {
-            Session::forget('oauth2state');
-            Session::forget('oauth2pkceCode');
+        $state = Session::pull('oauth2state');
+        $pkceCode = Session::pull('oauth2pkceCode');
+        if (empty($state) || $state !== $request->state) {
             abort(403);
         }
-        $provider->setPkceCode(Session::get('oauth2pkceCode'));
+        $provider->setPkceCode($pkceCode);
         try {
             $token = $provider->getAccessToken('authorization_code', [
                 'code' => $request->code,
             ]);
-            $user = $provider->getResourceOwner($token);
-            $metadata = Metadata::where('key', 'social_'.$provider->name())->where('value', $user->getId())->first();
-            /** @var Customer|null $customer */
-            $customer = $metadata ? Customer::find($metadata->model_id) : null;
-            // Si le client n'existe pas et que l'utilisateur n'est pas connecté
-            if (! $customer && auth('web')->guest()) {
-                // Si un compte existe déjà avec cet email, mais qu'il n'est pas lié à un compte social
-                if ($user->getEmail() && $customer = Customer::where('email', $user->getEmail())->first()) {
-                    return redirect()->route('login')->with('error', __('socialauth::messages.email_exists'));
-                }
-                Session::put('social_user', $user);
-                Session::put('social_provider', $provider->name());
-
-                return redirect()->route('socialauth.finish')->with('info', __('socialauth::messages.finish_signup'));
-            }
-            // Si le client existe et que l'utilisateur n'est pas connecté
-            if ($customer && $customer->getMetadata('signup_social') && auth('web')->guest()) {
-                \Auth::login($customer);
-                event(new Login('web', $customer, false));
-
-                return redirect()->route('front.client.index')->with('success', __('socialauth::messages.logged_in'));
-            }
-            // Si le client existe et que l'utilisateur est connecté
+            $identity = $this->identity($provider->name(), $provider->getResourceOwner($token));
             if (auth('web')->check()) {
-                if (Metadata::where('key', 'social_'.$provider->name())->where('value', $user->getId())->exists()) {
-                    return redirect()->route('front.profile.index')->with('error', __('socialauth::messages.already_linked'));
-                }
-                $customer = auth('web')->user();
-                $customer->attachMetadata('social_'.$provider->name(), $user->getId());
-                if ($customer->getMetadata('signup_social') == null) {
-                    $customer->attachMetadata('signup_social', true);
-                }
-                $customer->attachMetadata('social_'.$provider->name().'_email', $user->getEmail());
-                $customer->attachMetadata('social_'.$provider->name().'_refresh_token', $token->getRefreshToken());
-
-                return redirect()->route('front.profile.index')->with('success', __('socialauth::messages.linked'));
+                return $this->linkCurrentCustomer($identity);
             }
-        } catch (\Exception $e) {
+            $customer = $this->accounts->linkedCustomer($identity['provider'], $identity['id']);
+
+            return $customer ? $this->signIn($customer) : $this->startSignUp($identity);
+        } catch (\Throwable $e) {
             logger()->error($e->getMessage());
         }
 
-        return redirect()->route('login')->with('error', __('socialauth::messages.error'));
+        return $this->failed();
     }
 
     public function finish()
     {
-        if (Session::has('social_user')) {
-            $user = Session::get('social_user');
-            $countries = Countries::names();
-            $firstname = method_exists($user, 'getFirstName') ? $user->getFirstName() : null;
-            $lastname = method_exists($user, 'getLastName') ? $user->getLastName() : null;
-
-            return view('socialauth::finish', compact('user', 'countries', 'firstname', 'lastname'));
+        $identity = $this->accounts->remembered();
+        if ($identity === null) {
+            return redirect()->route('login');
+        }
+        if (! $this->accounts->signUpIsOpen()) {
+            return $this->signUpClosed();
         }
 
-        return redirect()->route('login');
+        return view('socialauth::finish', [
+            'email' => $identity['email'],
+            'firstname' => $identity['firstname'],
+            'lastname' => $identity['lastname'],
+            'countries' => Countries::names(),
+        ]);
     }
 
-    public function finishSignup(FinishSignupRequest $request)
+    public function finishSignup(Request $request)
     {
-        if (Session::has('social_user')) {
-            $user = Session::get('social_user');
-            $provider = Session::get('social_provider', 'discord');
-            $customer = new Customer;
-            $customer->fill($request->safe()->except('email') + ['password' => Hash::make(\Str::random()), 'email' => $user->getEmail()]);
-            $customer->save();
-            $customer->attachMetadata('signup_social', true);
-            $customer->attachMetadata('social_'.$provider, $user->getId());
-            $customer->attachMetadata('social_'.$provider.'_email', $user->getEmail());
-            $customer->attachMetadata('social_'.$provider.'_refresh_token', $request->refresh_token);
-            if (! method_exists($user, 'getVerified') || $user->getVerified()) {
-                $customer->markEmailAsVerified();
-            }
-            $this->clearSession();
-            \Auth::login($customer);
-            event(new Login('web', $customer, false));
-
-            return redirect()->route('front.client.index')->with('success', __('socialauth::messages.signup_success'));
+        $identity = $this->accounts->remembered();
+        if ($identity === null) {
+            return redirect()->route('login');
+        }
+        if (! $this->accounts->signUpIsOpen()) {
+            return $this->signUpClosed();
         }
 
-        return redirect()->route('login');
+        return $this->accounts->signUp($request, $identity);
     }
 
-    private function clearSession()
+    private function identity(string $provider, $owner): array
     {
-        Session::forget('social_user');
-        Session::forget('social_provider');
+        // Some providers leave a field out, and their accessors do not all accept it.
+        $read = fn (string $getter) => method_exists($owner, $getter) ? rescue(fn () => $owner->$getter(), null, false) : null;
+        $id = (string) $owner->getId();
+        if ($id === '') {
+            throw new \UnexpectedValueException('The provider '.$provider.' returned no account identifier.');
+        }
+
+        return [
+            'provider' => $provider,
+            'id' => $id,
+            'email' => strtolower((string) $read('getEmail')),
+            'firstname' => $read('getFirstName'),
+            'lastname' => $read('getLastName'),
+        ];
+    }
+
+    private function linkCurrentCustomer(array $identity)
+    {
+        if ($this->accounts->isLinked($identity['provider'], $identity['id'])) {
+            return redirect()->route('front.profile.index')->with('error', __('socialauth::messages.already_linked'));
+        }
+        $this->accounts->link(auth('web')->user(), $identity['provider'], $identity['id'], $identity['email']);
+
+        return redirect()->route('front.profile.index')->with('success', __('socialauth::messages.linked'));
+    }
+
+    private function signIn(Customer $customer)
+    {
+        if (! $customer->getMetadata('signup_social')) {
+            return $this->failed();
+        }
+        \Auth::login($customer);
+        event(new Login('web', $customer, false));
+
+        return redirect()->route('front.client.index')->with('success', __('socialauth::messages.logged_in'));
+    }
+
+    private function startSignUp(array $identity)
+    {
+        if (! $this->accounts->signUpIsOpen()) {
+            return $this->signUpClosed();
+        }
+        if ($identity['email'] === '') {
+            return redirect()->route('register')->with('error', __('socialauth::messages.email_missing'));
+        }
+        $this->accounts->remember($identity);
+
+        return redirect()->route('socialauth.finish')->with('info', __('socialauth::messages.finish_signup'));
+    }
+
+    private function signUpClosed()
+    {
+        return redirect()->route('login')->with('error', __('auth.register.error_registration_disabled'));
+    }
+
+    private function failed()
+    {
+        return redirect()->route('login')->with('error', __('socialauth::messages.error'));
     }
 }

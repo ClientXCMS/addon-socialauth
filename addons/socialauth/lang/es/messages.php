@@ -24,8 +24,7 @@ return [
   'unlinked' => 'Tu cuenta se ha desvinculado con éxito.',
   'finish_signup' => 'Por favor, complete su registro.',
   'finish_title' => 'Completar la inscripción',
-  'signup_success' => 'Su registro se ha realizado correctamente.',
   'count_linked' => 'Hay :count cuenta(s) vinculada(s).',
   'finish_subtitle' => 'Ingrese la información que falta para completar su registro.',
-  'email_exists' => 'Ya existe una cuenta con esta dirección de correo electrónico. Por favor, inicie sesión y asocie su cuenta.',
+  'email_missing' => 'Este servicio no ha facilitado ninguna dirección de correo electrónico. Cree su cuenta con el formulario y, después, asocie el servicio desde su perfil.',
 ];

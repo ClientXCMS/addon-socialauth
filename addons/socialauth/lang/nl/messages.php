@@ -17,7 +17,7 @@ return [
     'redirect' => 'Omleidings-URL',
     'redirect_help' => 'Omleidings-URL: :url',
     'configurate' => 'Configureer',
-    'email_exists' => 'Er bestaat al een account met dit e-mailadres. Log in en koppel uw account.',
+    'email_missing' => 'Deze dienst heeft geen e-mailadres doorgegeven. Maak uw account aan met het formulier en koppel de dienst daarna via uw profiel.',
     'error' => 'Er is een fout opgetreden. Probeer het opnieuw.',
     'sync_with' => 'Synchroniseren met :provider',
     'unlink' => 'Dissociëren van :provider',
@@ -26,7 +26,6 @@ return [
     'unlinked' => 'Uw account is succesvol ontkoppeld.',
     'finish_signup' => 'Voltooi uw registratie.',
     'finish_title' => 'Registratie voltooien',
-    'signup_success' => 'Uw registratie is succesvol afgerond.',
     'count_linked' => 'Er zijn :count gekoppelde account(s).',
     'finish_subtitle' => 'Voer de ontbrekende informatie in om uw registratie te voltooien.',
 ];

@@ -10,8 +10,11 @@
 namespace App\Addons\SocialAuth;
 
 use App\Addons\SocialAuth\Controllers\AdminSocialAuthController;
+use App\Addons\SocialAuth\Services\SocialAccountService;
 use App\Extensions\BaseAddonServiceProvider;
 use App\Models\Admin\Permission;
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Support\Facades\Event;
 
 class SocialAuthServiceProvider extends BaseAddonServiceProvider
 {
@@ -37,6 +40,8 @@ class SocialAuthServiceProvider extends BaseAddonServiceProvider
             });
         $this->loadTranslations();
         $this->loadViews();
+        Event::listen(Registered::class, [SocialAccountService::class, 'linkAfterSignUp']);
+        $this->app['extension']->addProtectedRoute('socialauth.finish');
         $service = $this->app->make('settings');
         $service->addCardItem('personalization', 'socialauth', 'socialauth::messages.modulename', 'socialauth::messages.description', 'bi bi-door-open', [AdminSocialAuthController::class, 'index'], Permission::MANAGE_PERSONALIZATION);
 

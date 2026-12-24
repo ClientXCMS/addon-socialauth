@@ -17,7 +17,7 @@ return [
     'redirect' => 'URL di reindirizzamento',
     'redirect_help' => 'URL di reindirizzamento: :url',
     'configurate' => 'Configura',
-    'email_exists' => 'Esiste già un account con questa email. Effettua l\'accesso e collega il tuo account.',
+    'email_missing' => 'Questo servizio non ha fornito alcun indirizzo email. Crea il tuo account con il modulo, poi collega il servizio dal tuo profilo.',
     'error' => 'Si è verificato un errore. Per favore riprova.',
     'sync_with' => 'Sincronizza con :provider',
     'unlink' => 'Dissocia da :provider',
@@ -26,7 +26,6 @@ return [
     'unlinked' => 'Il tuo account è stato scollegato con successo.',
     'finish_signup' => 'Completa la registrazione.',
     'finish_title' => 'Completare la registrazione',
-    'signup_success' => 'La tua registrazione è stata completata con successo.',
     'count_linked' => 'Sono presenti :count account collegati.',
     'finish_subtitle' => 'Inserisci le informazioni mancanti per completare la registrazione.',
 ];
