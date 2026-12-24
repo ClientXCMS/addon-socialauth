@@ -76,18 +76,21 @@ class GithubSocialAuthProvider extends AbstractProvider implements SocialAuthPro
     {
 
         $response = parent::fetchResourceOwnerDetails($token);
-
-        if (empty($response['email'])) {
-            $url = $this->getResourceOwnerDetailsUrl($token) . '/emails';
-
-            $request = $this->getAuthenticatedRequest(self::METHOD_GET, $url, $token);
-
-            $responseEmail = $this->getParsedResponse($request);
-
-            $response['email'] = isset($responseEmail[0]['email']) ? $responseEmail[0]['email'] : null;
-        }
+        $response['email'] = $this->fetchVerifiedEmail($token);
 
         return $response;
+    }
+
+    // The address of the profile comes without its verified state, only the list of addresses gives it.
+    private function fetchVerifiedEmail(AccessToken $token): ?string
+    {
+        try {
+            $emails = $this->getParsedResponse($this->getAuthenticatedRequest(self::METHOD_GET, $this->apiDomain . '/user/emails?per_page=100', $token));
+        } catch (IdentityProviderException) {
+            return null;
+        }
+
+        return collect($emails)->first(fn ($email) => ($email['primary'] ?? false) === true && ($email['verified'] ?? false) === true)['email'] ?? null;
     }
 
     /**
@@ -107,7 +110,7 @@ class GithubSocialAuthProvider extends AbstractProvider implements SocialAuthPro
     {
 
         return [
-            'user.email',
+            'user:email',
         ];
     }
 

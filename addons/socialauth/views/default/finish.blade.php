@@ -21,10 +21,8 @@
         </div>
 
         <div class="mt-5">
-
+            @include('shared.alerts')
             <form method="POST" action="{{ route('socialauth.finish') }}">
-                @csrf
-
                 @csrf
                 <div class="space-y-12">
                     <div class="pb-6">
@@ -39,7 +37,7 @@
                                 </div>
 
                                 <div class="sm:col-span-3">
-                                    @include("shared.input", ["name" => "email", "label" => __('global.email'), "type" => "email", "value" => $user->getEmail(), 'attributes' => ['readonly' => true]])
+                                    @include("shared.input", ["name" => "email", "label" => __('global.email'), "type" => "email", "value" => $email, 'attributes' => ['readonly' => true]])
                                 </div>
 
                                 <div class="sm:col-span-3">
@@ -81,6 +79,8 @@
                                 @if (isset($redirect))
                                     <input type="hidden" name="redirect" value="{{ $redirect }}">
                                 @endif
+                                @include('shared.captcha')
+                                @includeWhen(app('extension')->extensionIsEnabled('how-did-you-find-us'), 'how-did-you-find-us::shared.register_field')
                             </div>
                         </div>
                         <button class="btn-primary block w-full">
@@ -88,7 +88,7 @@
                         </button>
                     </div>
                 </div>
-
+            </form>
         </div>
     </div>
 

@@ -22,10 +22,11 @@ return [
   'linked' => 'Your account has been successfully linked.',
   'already_linked' => 'Your account is already linked to this provider.',
   'unlinked' => 'Your account has been successfully unlinked.',
+  'unlink_description' => 'Your account stays open, but you will no longer be able to sign in with :provider.',
+  'unlink_password' => 'This is your last sign-in through a third-party service: enter your account password to unlink it. If you have not set one yet, sign out and use the forgotten password link on the login page.',
   'finish_signup' => 'Please complete your registration.',
   'finish_title' => 'Complete registration',
-  'signup_success' => 'Your registration has been successful.',
   'count_linked' => 'There are :count linked account(s).',
   'finish_subtitle' => 'Please enter the missing information to complete your registration.',
-  'email_exists' => 'An account with this email already exists. Please log in and link your account.',
+  'email_missing' => 'This service did not share an email address. Create your account with the form, then link this service from your profile.',
 ];
