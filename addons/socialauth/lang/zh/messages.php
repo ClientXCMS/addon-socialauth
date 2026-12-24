@@ -24,6 +24,8 @@ return [
     'linked' => '您的帐户已成功关联。',
     'already_linked' => '您的帐户已链接到该提供商。',
     'unlinked' => '您的帐户已成功取消关联。',
+    'unlink_description' => '您的帐户将保留，但您将无法再使用 :provider 登录。',
+    'unlink_password' => '这是您最后一个第三方登录方式：请输入您的帐户密码以解除关联。如果您尚未设置密码，请退出登录，然后使用登录页面上的忘记密码链接。',
     'finish_signup' => '请完成您的注册。',
     'finish_title' => '完成注册',
     'count_linked' => '有 :count 关联帐户。',

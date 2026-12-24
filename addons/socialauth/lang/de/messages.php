@@ -24,6 +24,8 @@ return [
     'linked' => 'Ihr Konto wurde erfolgreich verknüpft.',
     'already_linked' => 'Ihr Konto ist bereits mit diesem Anbieter verknüpft.',
     'unlinked' => 'Die Verknüpfung Ihres Kontos wurde erfolgreich aufgehoben.',
+    'unlink_description' => 'Ihr Konto bleibt bestehen, aber Sie können sich nicht mehr mit :provider anmelden.',
+    'unlink_password' => 'Dies ist Ihre letzte Anmeldung über einen Drittanbieter: Geben Sie das Passwort Ihres Kontos ein, um sie zu trennen. Wenn Sie noch keines festgelegt haben, melden Sie sich ab und nutzen Sie den Link für ein vergessenes Passwort auf der Anmeldeseite.',
     'finish_signup' => 'Bitte schließen Sie Ihre Registrierung ab.',
     'finish_title' => 'Registrierung abschließen',
     'count_linked' => 'Es gibt :count verknüpfte Konten.',

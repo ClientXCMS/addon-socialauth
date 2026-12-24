@@ -24,6 +24,8 @@ return [
     'linked' => 'Sua conta foi vinculada com sucesso.',
     'already_linked' => 'Sua conta já está vinculada a este provedor.',
     'unlinked' => 'Sua conta foi desvinculada com sucesso.',
+    'unlink_description' => 'Sua conta continua ativa, mas você não poderá mais entrar com :provider.',
+    'unlink_password' => 'Este é seu último acesso por um serviço externo: digite a senha da sua conta para desvinculá-lo. Se ainda não definiu uma, saia da conta e use o link de senha esquecida na página de login.',
     'finish_signup' => 'Por favor complete seu cadastro.',
     'finish_title' => 'Cadastro completo',
     'count_linked' => 'Existem :count contas vinculadas.',

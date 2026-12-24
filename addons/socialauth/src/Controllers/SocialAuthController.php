@@ -10,6 +10,7 @@
 namespace App\Addons\SocialAuth\Controllers;
 
 use App\Addons\SocialAuth\Models\ProviderEntity;
+use App\Addons\SocialAuth\Providers\SocialAuthProviderInterface;
 use App\Addons\SocialAuth\Services\SocialAccountService;
 use App\Helpers\Countries;
 use App\Http\Controllers\Admin\AbstractCrudController;
@@ -39,26 +40,29 @@ class SocialAuthController extends AbstractCrudController
         return redirect($url);
     }
 
-    public function unlinkProvider($provider)
+    public function showUnlink(string $provider)
     {
-        $provider = ProviderEntity::where('name', $provider)->first();
-        if (! $provider) {
-            abort(404);
-        }
-        $provider = $provider->provider();
-        if (! $provider) {
-            abort(404);
-        }
-        if (auth('web')->check()) {
-            $customer = auth('web')->user();
-            $customer->detachMetadata('social_'.$provider->name());
-            $customer->detachMetadata('social_'.$provider->name().'_email');
-            $customer->detachMetadata('social_'.$provider->name().'_refresh_token');
-
-            return redirect()->route('front.profile.index')->with('success', __('socialauth::messages.unlinked'));
+        $provider = $this->knownProvider($provider);
+        if (! auth('web')->user()->hasMetadata('social_'.$provider->name())) {
+            return redirect()->route('front.profile.index');
         }
 
-        return redirect()->route('login')->with('error', __('socialauth::messages.error'));
+        return view('socialauth::unlink', [
+            'provider' => $provider,
+            'needsPassword' => $this->accounts->isLastSocialSignIn(auth('web')->user(), $provider->name()),
+        ]);
+    }
+
+    public function unlinkProvider(string $provider, Request $request)
+    {
+        $provider = $this->knownProvider($provider);
+        $customer = auth('web')->user();
+        if ($this->accounts->isLastSocialSignIn($customer, $provider->name())) {
+            $request->validate(['current_password' => ['required', 'string', 'current_password:web']]);
+        }
+        $this->accounts->unlink($customer, $provider->name());
+
+        return redirect()->route('front.profile.index')->with('success', __('socialauth::messages.unlinked'));
     }
 
     public function callback($provider, Request $request)
@@ -125,6 +129,11 @@ class SocialAuthController extends AbstractCrudController
         }
 
         return $this->accounts->signUp($request, $identity);
+    }
+
+    private function knownProvider(string $name): SocialAuthProviderInterface
+    {
+        return ProviderEntity::where('name', $name)->first()?->provider() ?? abort(404);
     }
 
     private function identity(string $provider, $owner): array

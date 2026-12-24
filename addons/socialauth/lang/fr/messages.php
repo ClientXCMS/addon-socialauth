@@ -24,6 +24,8 @@ return [
     'linked' => 'Votre compte a été lié avec succès.',
     'already_linked' => 'Votre compte est déjà lié à ce fournisseur.',
     'unlinked' => 'Votre compte a été dissocié avec succès.',
+    'unlink_description' => 'Votre compte reste ouvert, mais vous ne pourrez plus vous connecter avec :provider.',
+    'unlink_password' => 'C\'est votre dernière connexion par un service tiers : saisissez le mot de passe de votre compte pour la dissocier. Si vous n\'en avez pas encore défini, déconnectez-vous et utilisez « Mot de passe oublié » sur la page de connexion.',
     'finish_signup' => 'Veuillez terminer votre inscription.',
     'finish_title' => 'Terminer l\'inscription',
     'count_linked' => 'Il y a :count compte(s) lié(s).',

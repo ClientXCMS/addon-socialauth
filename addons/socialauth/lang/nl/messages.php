@@ -24,6 +24,8 @@ return [
     'linked' => 'Uw account is succesvol gekoppeld.',
     'already_linked' => 'Uw account is al aan deze aanbieder gekoppeld.',
     'unlinked' => 'Uw account is succesvol ontkoppeld.',
+    'unlink_description' => 'Uw account blijft bestaan, maar u kunt niet meer inloggen met :provider.',
+    'unlink_password' => 'Dit is uw laatste aanmelding via een externe dienst: voer het wachtwoord van uw account in om deze te ontkoppelen. Hebt u er nog geen ingesteld, log dan uit en gebruik de link voor een vergeten wachtwoord op de inlogpagina.',
     'finish_signup' => 'Voltooi uw registratie.',
     'finish_title' => 'Registratie voltooien',
     'count_linked' => 'Er zijn :count gekoppelde account(s).',

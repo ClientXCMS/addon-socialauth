@@ -9,6 +9,7 @@
 
 namespace App\Addons\SocialAuth\Services;
 
+use App\Addons\SocialAuth\Models\ProviderEntity;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Models\Account\Customer;
 use App\Models\Metadata;
@@ -41,6 +42,18 @@ class SocialAccountService
         if ($customer->getMetadata('signup_social') === null) {
             $customer->attachMetadata('signup_social', true);
         }
+    }
+
+    public function unlink(Customer $customer, string $provider): void
+    {
+        $customer->detachMetadatas(['social_'.$provider, 'social_'.$provider.'_email', 'social_'.$provider.'_refresh_token']);
+    }
+
+    // An account born from a social sign-up has a password that its owner has never seen.
+    public function isLastSocialSignIn(Customer $customer, string $provider): bool
+    {
+        return ProviderEntity::where('enabled', true)->where('name', '!=', $provider)->pluck('name')
+            ->doesntContain(fn (string $name) => $customer->getMetadata('social_'.$name) !== null);
     }
 
     public function signUpIsOpen(): bool

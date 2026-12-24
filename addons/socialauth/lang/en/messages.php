@@ -22,6 +22,8 @@ return [
   'linked' => 'Your account has been successfully linked.',
   'already_linked' => 'Your account is already linked to this provider.',
   'unlinked' => 'Your account has been successfully unlinked.',
+  'unlink_description' => 'Your account stays open, but you will no longer be able to sign in with :provider.',
+  'unlink_password' => 'This is your last sign-in through a third-party service: enter your account password to unlink it. If you have not set one yet, sign out and use the forgotten password link on the login page.',
   'finish_signup' => 'Please complete your registration.',
   'finish_title' => 'Complete registration',
   'count_linked' => 'There are :count linked account(s).',
