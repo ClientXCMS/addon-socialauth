@@ -9,6 +9,7 @@
 
 namespace App\Addons\SocialAuth;
 
+use App\Addons\SocialAuth\Console\PurgeRefreshTokensCommand;
 use App\Addons\SocialAuth\Controllers\AdminSocialAuthController;
 use App\Addons\SocialAuth\Services\SocialAccountService;
 use App\Extensions\BaseAddonServiceProvider;
@@ -40,6 +41,7 @@ class SocialAuthServiceProvider extends BaseAddonServiceProvider
             });
         $this->loadTranslations();
         $this->loadViews();
+        $this->commands([PurgeRefreshTokensCommand::class]);
         Event::listen(Registered::class, [SocialAccountService::class, 'linkAfterSignUp']);
         $this->app['extension']->addProtectedRoute('socialauth.finish');
         $service = $this->app->make('settings');
