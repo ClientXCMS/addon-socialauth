@@ -90,7 +90,11 @@ class AdminSocialAuthController extends AbstractCrudController
         $validated = request()->validate([
             'client_id' => 'required|string|max:1000',
             'client_secret' => 'required|string|max:1000',
-            'redirect_url' => 'required|url|max:1000',
+            'redirect_url' => ['required', 'url', 'max:1000', function (string $attribute, mixed $value, \Closure $fail) use ($providerEntity) {
+                if (! ProviderEntity::isOwnCallback((string) $value, $providerEntity->name)) {
+                    $fail(__('socialauth::messages.redirect_invalid', ['url' => route('socialauth.callback', $providerEntity->name)]));
+                }
+            }],
         ]);
         $providerEntity->update($validated);
 

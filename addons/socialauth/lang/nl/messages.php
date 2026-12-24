@@ -16,6 +16,7 @@ return [
     'client_secret' => 'Geheime klant',
     'redirect' => 'Omleidings-URL',
     'redirect_help' => 'Omleidings-URL: :url',
+    'redirect_invalid' => 'De omleidings-URL moet de terugkeer-URL van deze winkel zijn: :url',
     'configurate' => 'Configureer',
     'email_missing' => 'Deze dienst heeft geen e-mailadres doorgegeven. Maak uw account aan met het formulier en koppel de dienst daarna via uw profiel.',
     'error' => 'Er is een fout opgetreden. Probeer het opnieuw.',

@@ -16,6 +16,7 @@ return [
     'client_secret' => 'Secret client',
     'redirect' => 'URL de redirection',
     'redirect_help' => 'URL de redirection : :url',
+    'redirect_invalid' => 'L\'URL de redirection doit être le retour de cette boutique : :url',
     'configurate' => 'Configurer',
     'email_missing' => 'Ce service n\'a transmis aucune adresse e-mail. Créez votre compte avec le formulaire, puis associez ce service depuis votre profil.',
     'error' => 'Une erreur s\'est produite. Veuillez réessayer.',

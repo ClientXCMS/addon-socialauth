@@ -91,10 +91,57 @@ class ProviderEntity extends Model
         if ($provider) {
             $class = get_class($provider);
 
-            return new $class(['clientId' => $this->client_id, 'clientSecret' => $this->client_secret, 'redirectUri' => $this->redirect_url], ['httpClient' => app(Client::class)]);
+            return new $class(['clientId' => $this->client_id, 'clientSecret' => $this->client_secret, 'redirectUri' => $this->callbackUrl()], ['httpClient' => app(Client::class)]);
         }
 
         return null;
+    }
+
+    /**
+     * The address the provider sends the customer back to: always the callback of this shop. A stored address is
+     * kept as long as it is that callback (another scheme, a trailing slash, the address of the site behind a proxy
+     * or on its own domain keep working); any other one is ignored.
+     */
+    public function callbackUrl(): string
+    {
+        $own = route('socialauth.callback', $this->name);
+        $stored = $this->redirect_url;
+
+        return is_string($stored) && self::isOwnCallback($stored, $this->name) ? $stored : $own;
+    }
+
+    public static function isOwnCallback(string $url, string $name): bool
+    {
+        $url = trim($url);
+        $parts = parse_url($url);
+        if ($parts === false || ! in_array(strtolower($parts['scheme'] ?? ''), ['http', 'https'], true)
+            || isset($parts['user']) || isset($parts['pass']) || isset($parts['query']) || isset($parts['fragment']) || str_contains($url, '#') || str_contains($url, '?')) {
+            return false;
+        }
+        $expected = rtrim((string) parse_url(route('socialauth.callback', $name), PHP_URL_PATH), '/');
+        if (rtrim($parts['path'] ?? '', '/') !== $expected) {
+            return false;
+        }
+        $hosts = array_filter([
+            self::authority(parse_url((string) config('app.url')) ?: []),
+            self::authority(parse_url(route('socialauth.callback', $name)) ?: []),
+        ]);
+
+        return in_array(self::authority($parts), $hosts, true);
+    }
+
+    private static function authority(array $parts): ?string
+    {
+        if (empty($parts['host'])) {
+            return null;
+        }
+        $scheme = strtolower($parts['scheme'] ?? '');
+        $port = $parts['port'] ?? null;
+        if (($scheme === 'http' && $port === 80) || ($scheme === 'https' && $port === 443)) {
+            $port = null;
+        }
+
+        return strtolower($parts['host']).($port ? ':'.$port : '');
     }
 
     public function isSynced(): bool

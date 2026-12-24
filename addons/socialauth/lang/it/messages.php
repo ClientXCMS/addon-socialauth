@@ -16,6 +16,7 @@ return [
     'client_secret' => 'Cliente segreto',
     'redirect' => 'URL di reindirizzamento',
     'redirect_help' => 'URL di reindirizzamento: :url',
+    'redirect_invalid' => 'L\'URL di reindirizzamento deve essere quello di ritorno di questo negozio: :url',
     'configurate' => 'Configura',
     'email_missing' => 'Questo servizio non ha fornito alcun indirizzo email. Crea il tuo account con il modulo, poi collega il servizio dal tuo profilo.',
     'error' => 'Si è verificato un errore. Per favore riprova.',

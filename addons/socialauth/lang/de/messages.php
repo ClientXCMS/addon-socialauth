@@ -16,6 +16,7 @@ return [
     'client_secret' => 'Geheime Kunde',
     'redirect' => 'Weiterleitungs-URL',
     'redirect_help' => 'Weiterleitungs-URL: :url',
+    'redirect_invalid' => 'Die Weiterleitungs-URL muss die Rückkehr-Adresse dieses Shops sein: :url',
     'configurate' => 'Konfigurieren',
     'email_missing' => 'Dieser Dienst hat keine E-Mail-Adresse übermittelt. Erstellen Sie Ihr Konto über das Formular und verknüpfen Sie den Dienst anschließend in Ihrem Profil.',
     'error' => 'Es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.',
