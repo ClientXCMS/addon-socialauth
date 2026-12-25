@@ -14,6 +14,7 @@ return [
     'description' => 'Social Auth+ é um complemento que permite aos usuários fazer login no seu site por meio de provedores de serviços terceirizados.',
     'client_id' => 'ID do Cliente',
     'client_secret' => 'Cliente Secreto',
+    'secret_saved' => 'Um valor está guardado. Deixe vazio para o manter.',
     'redirect' => 'URL de redirecionamento',
     'redirect_help' => 'URL de redirecionamento: :url',
     'configurate' => 'Configurar',

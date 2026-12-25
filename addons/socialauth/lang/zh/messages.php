@@ -14,6 +14,7 @@ return [
     'description' => 'Social Auth+ 是一个插件，允许用户通过第三方服务提供商登录您的网站。',
     'client_id' => '客户端 ID',
     'client_secret' => '客户端密钥',
+    'secret_saved' => '已保存一个值。留空则保留该值。',
     'redirect' => '重定向 URL',
     'redirect_help' => '重定向网址：:url',
     'configurate' => '配置',

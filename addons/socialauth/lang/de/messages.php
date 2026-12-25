@@ -14,6 +14,7 @@ return [
     'description' => 'Social Auth+ ist ein Add-on, das es Benutzern ermöglicht, sich über Drittanbieter auf Ihrer Website anzumelden.',
     'client_id' => 'ID Kunde',
     'client_secret' => 'Geheime Kunde',
+    'secret_saved' => 'Ein Wert ist gespeichert. Leer lassen, um ihn beizubehalten.',
     'redirect' => 'Weiterleitungs-URL',
     'redirect_help' => 'Weiterleitungs-URL: :url',
     'configurate' => 'Konfigurieren',

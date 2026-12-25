@@ -14,6 +14,7 @@ return [
     'description' => 'Social Auth+ è un componente aggiuntivo che consente agli utenti di accedere al tuo sito Web tramite fornitori di servizi di terze parti.',
     'client_id' => 'ID Cliente',
     'client_secret' => 'Cliente segreto',
+    'secret_saved' => 'Un valore è salvato. Lascia vuoto per mantenerlo.',
     'redirect' => 'URL di reindirizzamento',
     'redirect_help' => 'URL di reindirizzamento: :url',
     'configurate' => 'Configura',

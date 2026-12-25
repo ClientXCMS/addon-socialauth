@@ -14,6 +14,7 @@ return [
     'description' => 'Social Auth+ is een add-on waarmee gebruikers kunnen inloggen op uw website via externe serviceproviders.',
     'client_id' => 'ID cliënt',
     'client_secret' => 'Geheime klant',
+    'secret_saved' => 'Er is een waarde opgeslagen. Laat leeg om deze te behouden.',
     'redirect' => 'Omleidings-URL',
     'redirect_help' => 'Omleidings-URL: :url',
     'configurate' => 'Configureer',

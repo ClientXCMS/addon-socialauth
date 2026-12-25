@@ -19,6 +19,10 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 - GitHub : l'extension demande l'accès aux adresses du compte (`user:email`) et retient l'adresse principale vérifiée. GitHub peut redemander son accord au client à la prochaine connexion.
 - Les jetons de rafraîchissement des réseaux sociaux ne sont plus conservés : aucune fonction ne les utilisait.
 
+### Corrigé
+
+- La page d'un réseau social indique qu'un secret client est enregistré, sans l'afficher. Un champ laissé vide garde ce secret, un nouveau le remplace. Après un envoi refusé, le secret est à saisir de nouveau.
+
 ### Après la mise à jour
 
 - Recommandé : supprimez les jetons déjà enregistrés. Comptez-les avec `php artisan socialauth:purge-refresh-tokens --dry-run`, puis supprimez-les avec `php artisan socialauth:purge-refresh-tokens`. La suppression est définitive, les comptes associés le restent.

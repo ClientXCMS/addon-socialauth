@@ -14,6 +14,7 @@ return [
     'description' => 'Social Auth+ est un addon qui permet aux utilisateurs de se connecter à votre site Web via des fournisseurs de services tiers.',
     'client_id' => 'ID client',
     'client_secret' => 'Secret client',
+    'secret_saved' => 'Une valeur est enregistrée. Laissez vide pour la garder.',
     'redirect' => 'URL de redirection',
     'redirect_help' => 'URL de redirection : :url',
     'configurate' => 'Configurer',

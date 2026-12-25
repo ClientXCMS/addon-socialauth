@@ -13,6 +13,7 @@ return [
   'description' => 'Social Auth+ is an addon that allows users to log in to your website through third-party service providers.',
   'client_id' => 'Client ID',
   'client_secret' => 'Client Secret',
+  'secret_saved' => 'A value is saved. Leave empty to keep it.',
   'redirect' => 'Redirect URL',
   'redirect_help' => 'Redirect URL: :url',
   'configurate' => 'Configure',

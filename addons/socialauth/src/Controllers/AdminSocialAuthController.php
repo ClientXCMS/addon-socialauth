@@ -15,6 +15,8 @@ use App\Http\Controllers\Admin\AbstractCrudController;
 use App\Models\Account\Customer;
 use App\Models\Admin\Permission;
 use App\Models\Metadata;
+use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Validation\Rule;
 
 class AdminSocialAuthController extends AbstractCrudController
 {
@@ -87,12 +89,14 @@ class AdminSocialAuthController extends AbstractCrudController
     public function update(ProviderEntity $providerEntity)
     {
         staff_aborts_permission(Permission::MANAGE_PERSONALIZATION);
+        app(ExceptionHandler::class)->dontFlash('client_secret');
         $validated = request()->validate([
             'client_id' => 'required|string|max:1000',
-            'client_secret' => 'required|string|max:1000',
+            'client_secret' => [Rule::requiredIf(blank($providerEntity->client_secret)), 'nullable', 'string', 'max:1000'],
             'redirect_url' => 'required|url|max:1000',
         ]);
-        $providerEntity->update($validated);
+        // An empty secret keeps the saved one.
+        $providerEntity->update(array_filter($validated, filled(...)));
 
         return back()->with('success', __('admin.flash.updated'));
     }
