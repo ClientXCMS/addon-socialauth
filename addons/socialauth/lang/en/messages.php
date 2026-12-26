@@ -15,6 +15,7 @@ return [
   'client_secret' => 'Client Secret',
   'redirect' => 'Redirect URL',
   'redirect_help' => 'Redirect URL: :url',
+  'redirect_invalid' => 'The redirect URL must be the callback of this shop: :url',
   'configurate' => 'Configure',
   'error' => 'An error has occurred. Please try again.',
   'sync_with' => 'Sync with :provider',

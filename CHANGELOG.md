@@ -4,6 +4,12 @@ Toutes les modifications notables de l'extension Social Auth+ sont consignées i
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet adhère au [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.4.2] - 2026-12-25
+
+### Corrigé
+
+- L'URL de redirection d'un réseau social ne peut être que le retour de cette boutique (`/auth/<réseau>/callback`). Une adresse déjà enregistrée qui est ce retour continue de fonctionner, avec ou sans barre oblique finale et en http comme en https ; toute autre adresse est ignorée au profit du retour de la boutique.
+
 ## [1.4.1] - 2026-12-24
 
 ### Ajouté

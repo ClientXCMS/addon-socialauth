@@ -16,6 +16,7 @@ return [
     'client_secret' => '客户端密钥',
     'redirect' => '重定向 URL',
     'redirect_help' => '重定向网址：:url',
+    'redirect_invalid' => '重定向 URL 必须是本商店的回调地址：:url',
     'configurate' => '配置',
     'email_missing' => '该服务未提供电子邮件地址。请使用表单创建帐户，然后在个人资料中关联该服务。',
     'error' => '发生错误。 请再试一次。',

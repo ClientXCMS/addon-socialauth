@@ -15,6 +15,7 @@ return [
   'client_secret' => 'Secreto de cliente',
   'redirect' => 'URL de redireccionamiento',
   'redirect_help' => 'URL de redireccionamiento: :url',
+  'redirect_invalid' => 'La URL de redireccionamiento debe ser la de retorno de esta tienda: :url',
   'configurate' => 'Configurar',
   'error' => 'Se ha producido un error. Por favor, inténtelo de nuevo.',
   'sync_with' => 'Sincronizar con :provider',
