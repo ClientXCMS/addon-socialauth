@@ -21,6 +21,7 @@ use App\Addons\SocialAuth\Providers\SocialAuthProviderInterface;
 use App\Casts\EncryptCast;
 use App\Models\Account\Customer;
 use App\Models\Metadata;
+use GuzzleHttp\Client;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -90,7 +91,7 @@ class ProviderEntity extends Model
         if ($provider) {
             $class = get_class($provider);
 
-            return new $class(['clientId' => $this->client_id, 'clientSecret' => $this->client_secret, 'redirectUri' => $this->redirect_url]);
+            return new $class(['clientId' => $this->client_id, 'clientSecret' => $this->client_secret, 'redirectUri' => $this->redirect_url], ['httpClient' => app(Client::class)]);
         }
 
         return null;

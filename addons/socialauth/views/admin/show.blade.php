@@ -26,7 +26,7 @@
                                     @include('admin/shared/input', ['name' => 'client_id', 'label' => __('socialauth::messages.client_id'), 'value' => old('client_id', $entity->client_id)])
                                 </div>
                                 <div>
-                                    @include('admin/shared/password', ['name' => 'client_secret', 'label' => __('socialauth::messages.client_secret'), 'value' => old('client_secret', $entity->client_secret)])
+                                    @include('admin/shared/password', ['name' => 'client_secret', 'label' => __('socialauth::messages.client_secret'), 'savedSecret' => filled($entity->client_secret), 'clearable' => false, 'help' => filled($entity->client_secret) && ! class_exists(\App\Support\SecretInput::class) ? __('socialauth::messages.secret_saved') : null])
                                 </div>
                                 <div>
                                     @include('admin/shared/input', ['name' => 'redirect_url', 'label' => __('socialauth::messages.redirect'), 'value' => old('redirect_url', $entity->redirect_url ?? route('socialauth.callback', $entity->name)), 'help' => __('socialauth::messages.redirect_help', ['url' => route('socialauth.callback', $entity->name)])])
